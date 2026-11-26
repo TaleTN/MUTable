@@ -1,4 +1,4 @@
-// Copyright (C) 2019-2025 Theo Niessink <theo@taletn.com>
+// Copyright (C) 2019-2026 Theo Niessink <theo@taletn.com>
 // This work is free. You can redistribute it and/or modify it under the
 // terms of the Do What The Fuck You Want To Public License, Version 2,
 // as published by Sam Hocevar. See http://www.wtfpl.net/ for more details.
@@ -1646,7 +1646,16 @@ int main(const int argc, const char* const* const argv)
 		fwrite(&bom, 2, 1, fp);
 
 		write_utf16_str("MU128 Bitmaps\n\n", fp);
-		const int n = print_bitmaps(fp, &firmware, ofs, num);
+		int n = 0;
+
+		#ifdef MU128_FIRMWARE_V1_06
+		n = print_bitmaps(fp, &firmware, +861196, 138);
+		#endif
+
+		n += print_bitmaps(fp, &firmware, ofs, num);
+
+		fclose(fp);
+		if (!n) return EXIT_FAILURE;
 
 		printf("%d\n", n);
 		return EXIT_SUCCESS;
